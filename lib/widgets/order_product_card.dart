@@ -71,15 +71,15 @@ class _OrderProductCardState extends State<OrderProductCard> {
               borderRadius: BorderRadius.circular(12),
               child: Image.network(
                 widget.product.productImage ?? "",
-                height: 60,
-                width: 60,
+                height: 50,
+                width: 50,
                 fit: BoxFit.cover,
                 errorBuilder: (context, error, stackTrace) {
                   return Container(
-                    height: 60,
-                    width: 60,
+                    height: 50,
+                    width: 50,
                     color: const Color(0xFFFDFBF7),
-                    child: const Icon(Icons.fastfood, color: Color(0xFFA68A73), size: 24),
+                    child: const Icon(Icons.fastfood, color: Color(0xFFA68A73), size: 20),
                   );
                 },
               ),
@@ -97,7 +97,7 @@ class _OrderProductCardState extends State<OrderProductCard> {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: GoogleFonts.poppins(
-                      fontSize: 15,
+                      fontSize: 14,
                       fontWeight: FontWeight.bold,
                       color: const Color(0xFF4A3C31),
                     ),
@@ -106,7 +106,7 @@ class _OrderProductCardState extends State<OrderProductCard> {
                   Text(
                     "₹${widget.product.productPrice}",
                     style: GoogleFonts.poppins(
-                      fontSize: 14,
+                      fontSize: 13,
                       fontWeight: FontWeight.w600,
                       color: const Color(0xFFA68A73),
                     ),
@@ -147,7 +147,7 @@ class _OrderProductCardState extends State<OrderProductCard> {
                         }
                       },
                       style: GoogleFonts.poppins(
-                        fontSize: 14,
+                        fontSize: 13,
                         fontWeight: FontWeight.bold,
                         color: const Color(0xFF4A3C31),
                       ),

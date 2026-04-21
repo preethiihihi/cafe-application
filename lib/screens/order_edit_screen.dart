@@ -23,6 +23,24 @@ class _OrderEditScreenState extends State<OrderEditScreen> {
   late List<OrderItemModel> items;
   final Map<int, Timer> _debounceTimers = {};
   final Set<int> _syncingItems = {};
+  final List<Function> _apiQueue = [];
+  bool _isProcessingQueue = false;
+
+  Future<void> _processQueue() async {
+    if (_isProcessingQueue) return;
+    _isProcessingQueue = true;
+    while (_apiQueue.isNotEmpty) {
+      final task = _apiQueue.removeAt(0);
+      await task();
+    }
+    if (mounted) {
+      setState(() {
+        _isProcessingQueue = false;
+      });
+    } else {
+      _isProcessingQueue = false;
+    }
+  }
 
   @override
   void initState() {
@@ -58,33 +76,39 @@ class _OrderEditScreenState extends State<OrderEditScreen> {
 
     _debounceTimers[itemId]?.cancel();
 
-    _debounceTimers[itemId] = Timer(const Duration(milliseconds: 500), () async {
-      setState(() => _syncingItems.add(itemId));
+    _debounceTimers[itemId] = Timer(const Duration(milliseconds: 1000), () {
+      _apiQueue.add(() async {
+        if (!mounted) return;
+        setState(() => _syncingItems.add(itemId));
 
-      final success = await orderController.updateItemQty(itemId, newQty);
+        final success = await orderController.updateItemQty(itemId, newQty);
 
-      if (!success) {
-        setState(() {
-          items[index] = items[index].copyWith(
-            quantity: originalQty,
-            totalPrice: item.productPrice * originalQty,
+        if (!success) {
+          if (mounted) {
+            setState(() {
+              items[index] = items[index].copyWith(
+                quantity: originalQty,
+                totalPrice: item.productPrice * originalQty,
+              );
+            });
+          }
+          Get.snackbar(
+            "Update Failed",
+            "Could not update quantity for ${item.productName}",
+            backgroundColor: Colors.red[100],
+            colorText: Colors.red[800],
+            snackPosition: SnackPosition.BOTTOM,
           );
-        });
-        Get.snackbar(
-          "Update Failed",
-          "Could not update quantity for ${item.productName}",
-          backgroundColor: Colors.red[100],
-          colorText: Colors.red[800],
-          snackPosition: SnackPosition.BOTTOM,
-        );
-      }
+        }
 
-      if (mounted) {
-        setState(() {
-          _syncingItems.remove(itemId);
-          _debounceTimers.remove(itemId);
-        });
-      }
+        if (mounted) {
+          setState(() {
+            _syncingItems.remove(itemId);
+            _debounceTimers.remove(itemId);
+          });
+        }
+      });
+      _processQueue();
     });
   }
 
@@ -99,24 +123,30 @@ class _OrderEditScreenState extends State<OrderEditScreen> {
       _syncingItems.add(itemId);
     });
 
-    final success = await orderController.updateItemStatus(itemId, newStatus);
+    _apiQueue.add(() async {
+      if (!mounted) return;
+      final success = await orderController.updateItemStatus(itemId, newStatus);
 
-    if (!success) {
-      setState(() {
-        items[index] = items[index].copyWith(status: originalStatus);
-      });
-      Get.snackbar(
-        "Update Failed",
-        "Could not update status for ${item.productName}",
-        backgroundColor: Colors.red[100],
-        colorText: Colors.red[800],
-        snackPosition: SnackPosition.BOTTOM,
-      );
-    }
+      if (!success) {
+        if (mounted) {
+          setState(() {
+            items[index] = items[index].copyWith(status: originalStatus);
+          });
+        }
+        Get.snackbar(
+          "Update Failed",
+          "Could not update status for ${item.productName}",
+          backgroundColor: Colors.red[100],
+          colorText: Colors.red[800],
+          snackPosition: SnackPosition.BOTTOM,
+        );
+      }
 
-    if (mounted) {
-      setState(() => _syncingItems.remove(itemId));
-    }
+      if (mounted) {
+        setState(() => _syncingItems.remove(itemId));
+      }
+    });
+    _processQueue();
   }
 
   // 🗑️ DELETE FULL ORDER

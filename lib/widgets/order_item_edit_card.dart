@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:cafe_application/models/order_model.dart';
+import 'package:shimmer/shimmer.dart';
 
 class OrderItemEditCard extends StatelessWidget {
   final OrderItemModel item;
@@ -31,7 +32,31 @@ class OrderItemEditCard extends StatelessWidget {
           ),
         ],
       ),
-      child: Column(
+      child: Stack(
+        children: [
+          _buildContent(context),
+          if (isSyncing)
+            Positioned.fill(
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(16),
+                child: Shimmer.fromColors(
+                  baseColor: const Color(0xFFE3D5CA).withOpacity(0.4), // Theme-colored tint
+                  highlightColor: Colors.white.withOpacity(0.9), // Bright shine
+                  child: Container(
+                    color: Colors.white,
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildContent(BuildContext context) {
+    final bool isCancelled = item.status == "CANCELLED";
+
+    return Column(
         children: [
           // ================= TOP SECTION =================
           Padding(
@@ -73,16 +98,20 @@ class OrderItemEditCard extends StatelessWidget {
                 // Qty Selector
                 Container(
                   decoration: BoxDecoration(
-                    color: const Color(0xFFFDFBF7),
+                    color: isCancelled ? Colors.grey[100] : const Color(0xFFFDFBF7),
                     borderRadius: BorderRadius.circular(20),
-                    border: Border.all(color: const Color(0xFFE3D5CA)),
+                    border: Border.all(color: isCancelled ? Colors.grey[300]! : const Color(0xFFE3D5CA)),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      _buildMiniBtn(Icons.remove, () => onQuantityChanged(item.quantity - 1)),
-                      Text("${item.quantity}", style: GoogleFonts.poppins(fontWeight: FontWeight.w600, fontSize: 14)),
-                      _buildMiniBtn(Icons.add, () => onQuantityChanged(item.quantity + 1)),
+                      _buildMiniBtn(Icons.remove, () {
+                        if (!isCancelled && !isSyncing) onQuantityChanged(item.quantity - 1);
+                      }, isCancelled),
+                      Text("${item.quantity}", style: GoogleFonts.poppins(fontWeight: FontWeight.w600, fontSize: 14, color: isCancelled ? Colors.grey : const Color(0xFF4A3C31))),
+                      _buildMiniBtn(Icons.add, () {
+                        if (!isCancelled && !isSyncing) onQuantityChanged(item.quantity + 1);
+                      }, isCancelled),
                     ],
                   ),
                 ),
@@ -149,17 +178,16 @@ class OrderItemEditCard extends StatelessWidget {
             ),
           ),
         ],
-      ),
-    );
+      );
   }
 
-  Widget _buildMiniBtn(IconData icon, VoidCallback onTap) {
+  Widget _buildMiniBtn(IconData icon, VoidCallback onTap, bool isCancelled) {
     return InkWell(
-      onTap: onTap,
+      onTap: isCancelled ? null : onTap,
       borderRadius: BorderRadius.circular(10),
       child: Padding(
         padding: const EdgeInsets.all(8),
-        child: Icon(icon, size: 14, color: const Color(0xFFA68A73)),
+        child: Icon(icon, size: 14, color: isCancelled ? Colors.grey : const Color(0xFFA68A73)),
       ),
     );
   }

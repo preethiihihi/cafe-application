@@ -54,13 +54,13 @@ class OrderItemCreateCard extends StatelessWidget {
                         item.productName ?? "Unknown Product",
                         style: GoogleFonts.poppins(
                           fontWeight: FontWeight.w600,
-                          fontSize: 15,
+                          fontSize: 14,
                           color: const Color(0xFF4A3C31),
                         ),
                       ),
                       Text(
                         "₹${item.productPrice ?? 0} per unit",
-                        style: GoogleFonts.poppins(color: const Color(0xFFA68A73), fontSize: 12, fontWeight: FontWeight.w600),
+                        style: GoogleFonts.poppins(color: const Color(0xFFA68A73), fontSize: 11, fontWeight: FontWeight.w600),
                       ),
                     ],
                   ),
@@ -77,7 +77,7 @@ class OrderItemCreateCard extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       _buildMiniBtn(Icons.remove, () => cart.removeItem(item.productId)),
-                      Text("${item.qty}", style: GoogleFonts.poppins(fontWeight: FontWeight.w600, fontSize: 14)),
+                      Text("${item.qty}", style: GoogleFonts.poppins(fontWeight: FontWeight.w600, fontSize: 13)),
                       _buildMiniBtn(Icons.add, () => cart.addItem(item.productId, item.productName ?? "", item.productPrice ?? 0)),
                     ],
                   ),
@@ -98,7 +98,7 @@ class OrderItemCreateCard extends StatelessWidget {
                   "Subtotal: ₹${item.totalPrice.toStringAsFixed(1)}",
                   style: GoogleFonts.poppins(
                     fontWeight: FontWeight.w600, 
-                    fontSize: 13, 
+                    fontSize: 12, 
                     color: const Color(0xFF4A3C31), // Dark Brown
                   ),
                 ),
@@ -112,7 +112,7 @@ class OrderItemCreateCard extends StatelessWidget {
                       const SizedBox(width: 4),
                       Text(
                         "Remove",
-                        style: GoogleFonts.poppins(fontSize: 11, color: Colors.redAccent, fontWeight: FontWeight.w600),
+                        style: GoogleFonts.poppins(fontSize: 10, color: Colors.redAccent, fontWeight: FontWeight.w600),
                       ),
                     ],
                   ),

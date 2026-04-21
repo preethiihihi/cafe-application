@@ -44,7 +44,7 @@ class _ProductScreenState extends State<ProductScreen> {
     return Scaffold(
       backgroundColor: const Color(0xFFFDFBF7),
       appBar: AppBar(
-        title: Text("Menu 🍽️", style: GoogleFonts.poppins(fontSize: 18, fontWeight: FontWeight.w600)),
+        title: Text("Menu 🍽️", style: GoogleFonts.poppins(fontSize: 16, fontWeight: FontWeight.w600)),
         backgroundColor: const Color(0xFFA68A73),
         elevation: 0,
       ),
@@ -69,11 +69,11 @@ class _ProductScreenState extends State<ProductScreen> {
                       const SizedBox(height: 16),
                       Text(
                         "No Items Found",
-                        style: GoogleFonts.poppins(color: Colors.brown[800], fontSize: 16, fontWeight: FontWeight.w500),
+                        style: GoogleFonts.poppins(color: Colors.brown[800], fontSize: 14, fontWeight: FontWeight.w500),
                       ),
                       Text(
                         "Try a different search term",
-                        style: GoogleFonts.poppins(color: Colors.brown[400], fontSize: 12),
+                        style: GoogleFonts.poppins(color: Colors.brown[400], fontSize: 11),
                       ),
                     ],
                   ),
@@ -142,7 +142,7 @@ class _ProductScreenState extends State<ProductScreen> {
                   onPressed: saveOrder,
                   child: Text(
                     "Save Order",
-                    style: GoogleFonts.poppins(color: Colors.white, fontSize: 14, fontWeight: FontWeight.bold),
+                    style: GoogleFonts.poppins(color: Colors.white, fontSize: 13, fontWeight: FontWeight.bold),
                   ),
                 ),
               ),
@@ -216,7 +216,7 @@ class _ProductScreenState extends State<ProductScreen> {
         onChanged: (val) => controller.searchQuery.value = val,
         decoration: InputDecoration(
           hintText: "Search menu items...",
-          hintStyle: GoogleFonts.poppins(color: Colors.grey[400], fontSize: 12),
+          hintStyle: GoogleFonts.poppins(color: Colors.grey[400], fontSize: 11),
           prefixIcon: const Icon(Icons.search, color: Color(0xFFA68A73)),
           suffixIcon: Obx(() => controller.searchQuery.isNotEmpty
               ? IconButton(

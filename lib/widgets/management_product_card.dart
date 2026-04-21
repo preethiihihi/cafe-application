@@ -39,15 +39,15 @@ class ManagementProductCard extends StatelessWidget {
               borderRadius: BorderRadius.circular(16),
               child: Image.network(
                 product.productImage ?? "",
-                height: 85,
-                width: 85,
+                height: 65,
+                width: 65,
                 fit: BoxFit.cover,
                 errorBuilder: (context, error, stackTrace) {
                   return Container(
-                    height: 85,
-                    width: 85,
+                    height: 65,
+                    width: 65,
                     color: const Color(0xFFFDFBF7),
-                    child: const Icon(Icons.fastfood, color: Color(0xFFA68A73), size: 36),
+                    child: const Icon(Icons.fastfood, color: Color(0xFFA68A73), size: 30),
                   );
                 },
               ),
@@ -69,7 +69,7 @@ class ManagementProductCard extends StatelessWidget {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: GoogleFonts.poppins(
-                            fontSize: 18, // Increased size
+                            fontSize: 15, // Reduced size
                             fontWeight: FontWeight.bold,
                             color: const Color(0xFF4A3C31),
                           ),
@@ -86,7 +86,7 @@ class ManagementProductCard extends StatelessWidget {
                           product.isActive ? "ACTIVE" : "HIDDEN",
                           style: GoogleFonts.poppins(
                             color: product.isActive ? Colors.green[700] : Colors.red[700],
-                            fontSize: 10, // Slightly larger
+                            fontSize: 9, // Reduced size
                             fontWeight: FontWeight.bold,
                           ),
                         ),
@@ -110,7 +110,7 @@ class ManagementProductCard extends StatelessWidget {
                           Text(
                             "₹${product.productPrice}",
                             style: GoogleFonts.poppins(
-                              fontSize: 18, // Increased size
+                              fontSize: 14, // Reduced size
                               fontWeight: FontWeight.bold,
                               color: const Color(0xFFA68A73),
                             ),
@@ -118,7 +118,7 @@ class ManagementProductCard extends StatelessWidget {
                         ],
                       ),
                       
-                      const SizedBox(width: 28), // More space
+                      const SizedBox(width: 20), // Adjusted space
                       
                       // Purchase Price
                       Column(
@@ -131,7 +131,7 @@ class ManagementProductCard extends StatelessWidget {
                           Text(
                             "₹${product.productActualMadePrice}",
                             style: GoogleFonts.poppins(
-                              fontSize: 18, // Increased size
+                              fontSize: 14, // Reduced size
                               fontWeight: FontWeight.bold,
                               color: const Color(0xFFBC9C82),
                             ),
@@ -146,7 +146,7 @@ class ManagementProductCard extends StatelessWidget {
 
             // ================= ACTIONS =================
             PopupMenuButton<String>(
-              icon: const Icon(Icons.more_vert, color: Color(0xFFA68A73), size: 28), // Larger icon
+              icon: const Icon(Icons.more_vert, color: Color(0xFFA68A73), size: 24), // Reduced icon size
               padding: EdgeInsets.zero,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
               onSelected: (value) {
@@ -161,9 +161,9 @@ class ManagementProductCard extends StatelessWidget {
                   value: 'edit',
                   child: Row(
                     children: [
-                      const Icon(Icons.edit, size: 20, color: Color(0xFFA68A73)),
+                      const Icon(Icons.edit, size: 18, color: Color(0xFFA68A73)),
                       const SizedBox(width: 10),
-                      Text("Edit", style: GoogleFonts.poppins(fontSize: 15)),
+                      Text("Edit", style: GoogleFonts.poppins(fontSize: 13)),
                     ],
                   ),
                 ),
@@ -171,11 +171,11 @@ class ManagementProductCard extends StatelessWidget {
                   value: 'delete',
                   child: Row(
                     children: [
-                      const Icon(Icons.delete_outline, size: 20, color: Colors.redAccent),
+                      const Icon(Icons.delete_outline, size: 18, color: Colors.redAccent),
                       const SizedBox(width: 10),
                       Text(
                         "Delete",
-                        style: GoogleFonts.poppins(fontSize: 15, color: Colors.redAccent),
+                        style: GoogleFonts.poppins(fontSize: 13, color: Colors.redAccent),
                       ),
                     ],
                   ),

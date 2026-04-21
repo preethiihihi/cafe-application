@@ -49,7 +49,7 @@ class OrderCreateScreen extends StatelessWidget {
                       Text(
                         "NEW ORDER",
                         style: GoogleFonts.poppins(
-                          fontSize: 11,
+                          fontSize: 10,
                           fontWeight: FontWeight.w700,
                           color: const Color(0xFFA68A73),
                           letterSpacing: 1.2,
@@ -59,13 +59,13 @@ class OrderCreateScreen extends StatelessWidget {
                         initialValue: cart.orderNumber.value,
                         onChanged: (val) => cart.orderNumber.value = val,
                         style: GoogleFonts.poppins(
-                          fontSize: 22,
+                          fontSize: 18,
                           fontWeight: FontWeight.w600,
                           color: const Color(0xFF4A3C31),
                         ),
                         decoration: InputDecoration(
                           hintText: "Enter Order #",
-                          hintStyle: GoogleFonts.poppins(color: Colors.grey[300], fontSize: 20),
+                          hintStyle: GoogleFonts.poppins(color: Colors.grey[300], fontSize: 16),
                           border: InputBorder.none,
                           isDense: true,
                           contentPadding: EdgeInsets.zero,
@@ -106,7 +106,7 @@ class OrderCreateScreen extends StatelessWidget {
                     Text(
                       "Add Products from Menu",
                       style: GoogleFonts.poppins(
-                        fontSize: 14,
+                        fontSize: 13,
                         fontWeight: FontWeight.w600,
                         color: const Color(0xFFA68A73),
                       ),
@@ -134,7 +134,7 @@ class OrderCreateScreen extends StatelessWidget {
                 Text(
                   "Selected Items",
                   style: GoogleFonts.poppins(
-                    fontSize: 16,
+                    fontSize: 14,
                     fontWeight: FontWeight.w600,
                     color: const Color(0xFF4A3C31),
                   ),
@@ -145,7 +145,7 @@ class OrderCreateScreen extends StatelessWidget {
                   decoration: BoxDecoration(color: const Color(0xFFF5EBE1), borderRadius: BorderRadius.circular(10)),
                   child: Text(
                     "${cart.cartItems.length} Items",
-                    style: GoogleFonts.poppins(fontSize: 11, color: const Color(0xFF4A3C31), fontWeight: FontWeight.w600),
+                    style: GoogleFonts.poppins(fontSize: 10, color: const Color(0xFF4A3C31), fontWeight: FontWeight.w600),
                   ),
                 )),
               ],
@@ -166,7 +166,7 @@ class OrderCreateScreen extends StatelessWidget {
                       const SizedBox(height: 16),
                       Text(
                         "No items added to order",
-                        style: GoogleFonts.poppins(color: Colors.grey[400], fontSize: 14),
+                        style: GoogleFonts.poppins(color: Colors.grey[400], fontSize: 13),
                       ),
                     ],
                   ),
@@ -205,12 +205,12 @@ class OrderCreateScreen extends StatelessWidget {
                   children: [
                     Text(
                       "Estimated Total",
-                      style: GoogleFonts.poppins(fontSize: 14, color: Colors.grey[600], fontWeight: FontWeight.w500),
+                      style: GoogleFonts.poppins(fontSize: 13, color: Colors.grey[600], fontWeight: FontWeight.w500),
                     ),
                     Text(
                       "₹${cart.totalAmount.toStringAsFixed(1)}",
                       style: GoogleFonts.poppins(
-                        fontSize: 22,
+                        fontSize: 18,
                         color: const Color(0xFF4A3C31),
                         fontWeight: FontWeight.w600,
                       ),
@@ -246,7 +246,7 @@ class OrderCreateScreen extends StatelessWidget {
                         : Text(
                             "Confirm Order",
                             style: GoogleFonts.poppins(
-                              fontSize: 16,
+                              fontSize: 14,
                               fontWeight: FontWeight.w600,
                               color: Colors.white,
                             ),

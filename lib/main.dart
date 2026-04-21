@@ -42,7 +42,7 @@ class MyApp extends StatelessWidget {
           centerTitle: true,
           titleTextStyle: GoogleFonts.poppins(
             color: Colors.white,
-            fontSize: 18,
+            fontSize: 16,
             fontWeight: FontWeight.w600,
           ),
         ),
@@ -201,7 +201,7 @@ class HomeScreen extends StatelessWidget {
                       "Select Your Range",
                       style: GoogleFonts.poppins(
                         color: Colors.white,
-                        fontSize: 18,
+                        fontSize: 16,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -246,7 +246,7 @@ class HomeScreen extends StatelessWidget {
         children: [
           Icon(icon, color: Colors.white, size: 24),
           const SizedBox(height: 12),
-          Text(value, style: GoogleFonts.poppins(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.white)),
+          Text(value, style: GoogleFonts.poppins(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white)),
           Text(title, style: GoogleFonts.poppins(fontSize: 10, color: Colors.white70)),
         ],
       ),
@@ -283,7 +283,7 @@ class HomeScreen extends StatelessWidget {
                         "Frozen Café",
                         style: GoogleFonts.poppins(
                           color: Colors.white,
-                          fontSize: 18,
+                          fontSize: 16,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
@@ -295,8 +295,8 @@ class HomeScreen extends StatelessWidget {
               ],
             ),
           ),
-          ListTile(leading: const Icon(Icons.add), title: const Text("Create Item"), onTap: () => Get.to(() => const ProductCreateScreen())),
-          ListTile(leading: const Icon(Icons.list), title: const Text("Menu Management"), onTap: () => Get.to(() => const ProductScreen())),
+          ListTile(leading: const Icon(Icons.add_circle_outline), title: const Text("Create Item"), onTap: () => Get.to(() => const ProductCreateScreen())),
+          ListTile(leading: const Icon(Icons.menu_book_rounded), title: const Text("Menu Management"), onTap: () => Get.to(() => const ProductScreen())),
           ListTile(leading: const Icon(Icons.shopping_cart_outlined), title: const Text("New Order"), onTap: () => Get.to(() => const ProductScreen(fromCart: true))),
           ListTile(leading: const Icon(Icons.history), title: const Text("Order History"), onTap: () => Get.to(() => const OrderListScreen())),
           ListTile(leading: const Icon(Icons.bar_chart_rounded), title: const Text("Analytics"), onTap: () => Get.to(() => const AnalyticsScreen())),
