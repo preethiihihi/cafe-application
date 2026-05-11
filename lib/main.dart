@@ -3,7 +3,9 @@ import 'package:cafe_application/screens/product_create_screen.dart';
 import 'package:cafe_application/screens/product_list_screen.dart';
 import 'package:cafe_application/screens/order_list_screen.dart';
 import 'package:cafe_application/screens/analytics_screen.dart';
-import 'package:cafe_application/screens/splash_screen.dart'; // [NEW]
+import 'package:cafe_application/screens/splash_screen.dart';
+import 'package:cafe_application/screens/inventory_screen.dart';
+import 'package:cafe_application/screens/expense_history_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -299,6 +301,9 @@ class HomeScreen extends StatelessWidget {
           ListTile(leading: const Icon(Icons.menu_book_rounded), title: const Text("Menu Management"), onTap: () => Get.to(() => const ProductScreen())),
           ListTile(leading: const Icon(Icons.shopping_cart_outlined), title: const Text("New Order"), onTap: () => Get.to(() => const ProductScreen(fromCart: true))),
           ListTile(leading: const Icon(Icons.history), title: const Text("Order History"), onTap: () => Get.to(() => const OrderListScreen())),
+          const Divider(height: 1, color: Color(0xFFF5EBE1)),
+          ListTile(leading: const Icon(Icons.receipt_long_outlined), title: const Text("Expenses"), onTap: () => Get.to(() => const ExpenseHistoryScreen())),
+          const Divider(height: 1, color: Color(0xFFF5EBE1)),
           ListTile(leading: const Icon(Icons.bar_chart_rounded), title: const Text("Analytics"), onTap: () => Get.to(() => const AnalyticsScreen())),
         ],
       ),
